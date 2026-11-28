@@ -65,6 +65,7 @@ export default function CatalogPage() {
   const [category, setCategory] = useState('all')
   const [sort, setSort] = useState('recommended')
   const [priceFilter, setPriceFilter] = useState('all')
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false)
 
   const favorites = useRumFavorites((state) => state.items)
   const toggleFavorite = useRumFavorites((state) => state.toggleFavorite)
@@ -151,6 +152,11 @@ export default function CatalogPage() {
         .toLowerCase()
 
       const matchesSearch = searchText.includes(search.toLowerCase())
+
+      const matchesFavorite =
+        !showFavoritesOnly ||
+        favorites.some((item) => item.listingId === listing.id)
+
       const matchesCategory =
         category === 'all' || gift.collection === category
 
@@ -162,7 +168,12 @@ export default function CatalogPage() {
         (priceFilter === '50to100' && price >= 50 && price <= 100) ||
         (priceFilter === 'over100' && price > 100)
 
-      return matchesSearch && matchesCategory && matchesPrice
+      return (
+        matchesSearch &&
+        matchesFavorite &&
+        matchesCategory &&
+        matchesPrice
+      )
     })
 
     if (sort === 'cheap') {
@@ -182,7 +193,15 @@ export default function CatalogPage() {
     }
 
     return result
-  }, [listings, search, category, sort, priceFilter])
+  }, [
+    listings,
+    search,
+    category,
+    sort,
+    priceFilter,
+    favorites,
+    showFavoritesOnly,
+  ])
 
   const formatPrice = (price: string) =>
     Number(price).toLocaleString('ru-RU', {
@@ -381,6 +400,26 @@ export default function CatalogPage() {
             )
           })}
         </div>
+
+        <button
+          onClick={() => setShowFavoritesOnly((value) => !value)}
+          style={{
+            width: '100%',
+            padding: 12,
+            marginBottom: 12,
+            borderRadius: 10,
+            border: `1px solid ${showFavoritesOnly ? gold : '#302D24'}`,
+            background: showFavoritesOnly ? '#D8B45A18' : '#12120F',
+            color: showFavoritesOnly ? gold : '#AAA69B',
+            fontSize: 11,
+            fontWeight: 850,
+            cursor: 'pointer',
+          }}
+        >
+          {showFavoritesOnly
+            ? '♥ Показываем избранное'
+            : '♡ Показать избранное'}
+        </button>
 
         <div
           style={{
@@ -758,14 +797,18 @@ export default function CatalogPage() {
                     marginBottom: 8,
                   }}
                 >
-                  {listings.length === 0
-                    ? 'Пока нет объявлений'
-                    : 'Ничего не найдено'}
+                  {showFavoritesOnly
+                    ? 'В избранном пока пусто'
+                    : listings.length === 0
+                      ? 'Пока нет объявлений'
+                      : 'Ничего не найдено'}
                 </div>
                 <div style={{ fontSize: 11, lineHeight: 1.7 }}>
-                  {listings.length === 0
-                    ? 'Загляни позже или выставь свой подарок на продажу.'
-                    : 'Попробуй изменить поисковый запрос или фильтры.'}
+                  {showFavoritesOnly
+                    ? 'Нажми на сердечко на карточке подарка, чтобы добавить его сюда.'
+                    : listings.length === 0
+                      ? 'Загляни позже или выставь свой подарок на продажу.'
+                      : 'Попробуй изменить поисковый запрос или фильтры.'}
                 </div>
               </div>
             )}
