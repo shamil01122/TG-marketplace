@@ -78,6 +78,11 @@ export async function POST() {
           symbol: gift.symbol,
           symbolRarityPerMille: gift.symbolRarityPerMille,
 
+          modelStickerFileId: gift.modelStickerFileId,
+          modelThumbnailFileId: gift.modelThumbnailFileId,
+          symbolStickerFileId: gift.symbolStickerFileId,
+          symbolThumbnailFileId: gift.symbolThumbnailFileId,
+
           imageUrl: gift.imageUrl,
           isBurned: gift.isBurned,
           isFromBlockchain: gift.isFromBlockchain,

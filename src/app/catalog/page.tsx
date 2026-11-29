@@ -28,6 +28,10 @@ type Listing = {
     symbol: string
     symbolRarityPerMille: number | null
     imageUrl: string
+    modelStickerFileId: string | null
+    modelThumbnailFileId: string | null
+    symbolStickerFileId: string | null
+    symbolThumbnailFileId: string | null
   }
   seller: {
     username: string
@@ -519,6 +523,16 @@ export default function CatalogPage() {
                   gift.modelRarityPerMille,
                 )
 
+                // These thumbnails are fetched directly from Telegram through
+                // the authenticated file proxy. The original imageUrl remains
+                // a compatibility fallback for older synced gifts.
+                const modelThumbnailUrl = gift.modelThumbnailFileId
+                  ? `/api/rum/telegram-file?file_id=${encodeURIComponent(gift.modelThumbnailFileId)}`
+                  : ''
+                const symbolThumbnailUrl = gift.symbolThumbnailFileId
+                  ? `/api/rum/telegram-file?file_id=${encodeURIComponent(gift.symbolThumbnailFileId)}`
+                  : ''
+
                 const giftBackground =
                   centerColor && edgeColor
                     ? `radial-gradient(circle at 50% 42%, ${centerColor} 0%, ${edgeColor} 100%)`
@@ -612,7 +626,40 @@ export default function CatalogPage() {
                           }}
                         />
 
-                        {gift.imageUrl ? (
+                        {modelThumbnailUrl || symbolThumbnailUrl ? (
+                          <>
+                            {modelThumbnailUrl && (
+                              <img
+                                src={modelThumbnailUrl}
+                                alt={`${gift.name} — модель Telegram`}
+                                loading="lazy"
+                                style={{
+                                  position: 'absolute',
+                                  zIndex: 1,
+                                  width: '82%',
+                                  height: '82%',
+                                  objectFit: 'contain',
+                                  filter: 'drop-shadow(0 7px 13px #00000065)',
+                                }}
+                              />
+                            )}
+                            {symbolThumbnailUrl && (
+                              <img
+                                src={symbolThumbnailUrl}
+                                alt={`${gift.name} — символ Telegram`}
+                                loading="lazy"
+                                style={{
+                                  position: 'absolute',
+                                  zIndex: 2,
+                                  width: '43%',
+                                  height: '43%',
+                                  objectFit: 'contain',
+                                  filter: 'drop-shadow(0 3px 7px #00000075)',
+                                }}
+                              />
+                            )}
+                          </>
+                        ) : gift.imageUrl ? (
                           <img
                             src={gift.imageUrl}
                             alt={gift.name}
