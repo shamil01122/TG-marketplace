@@ -24,10 +24,30 @@ export async function getTelegramNftGifts(telegramUserId: number) {
         .filter((item) => item.type === 'unique')
         .map((item) => {
           const gift = item.gift
+          const modelSticker = gift.model.sticker
+          const symbolSticker = gift.symbol.sticker
+
+          console.log('RUM NFT original sticker formats:', {
+            gift: `${gift.name}:${gift.number}`,
+            model: {
+              animated: modelSticker.is_animated,
+              video: modelSticker.is_video,
+              width: modelSticker.width,
+              height: modelSticker.height,
+              hasThumbnail: Boolean(modelSticker.thumbnail?.file_id),
+            },
+            symbol: {
+              animated: symbolSticker.is_animated,
+              video: symbolSticker.is_video,
+              width: symbolSticker.width,
+              height: symbolSticker.height,
+              hasThumbnail: Boolean(symbolSticker.thumbnail?.file_id),
+            },
+          })
 
           const fileId =
-            gift.model.sticker.thumbnail?.file_id ||
-            gift.symbol.sticker.thumbnail?.file_id
+            modelSticker.thumbnail?.file_id ||
+            symbolSticker.thumbnail?.file_id
 
           return {
             telegramGiftId: `${gift.name}:${gift.number}`,
@@ -49,10 +69,10 @@ export async function getTelegramNftGifts(telegramUserId: number) {
             backdropTextColor: gift.backdrop.colors.text_color,
             backdropRarityPerMille: gift.backdrop.rarity_per_mille,
 
-            modelStickerFileId: gift.model.sticker.file_id,
-            modelThumbnailFileId: gift.model.sticker.thumbnail?.file_id,
-            symbolStickerFileId: gift.symbol.sticker.file_id,
-            symbolThumbnailFileId: gift.symbol.sticker.thumbnail?.file_id,
+            modelStickerFileId: modelSticker.file_id,
+            modelThumbnailFileId: modelSticker.thumbnail?.file_id,
+            symbolStickerFileId: symbolSticker.file_id,
+            symbolThumbnailFileId: symbolSticker.thumbnail?.file_id,
 
             imageUrl: fileId
               ? `/api/rum/telegram-file?file_id=${encodeURIComponent(fileId)}`
