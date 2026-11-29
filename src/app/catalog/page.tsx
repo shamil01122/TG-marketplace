@@ -529,9 +529,6 @@ export default function CatalogPage() {
                 const modelThumbnailUrl = gift.modelThumbnailFileId
                   ? `/api/rum/telegram-file?file_id=${encodeURIComponent(gift.modelThumbnailFileId)}`
                   : ''
-                const symbolThumbnailUrl = gift.symbolThumbnailFileId
-                  ? `/api/rum/telegram-file?file_id=${encodeURIComponent(gift.symbolThumbnailFileId)}`
-                  : ''
 
                 const giftBackground =
                   centerColor && edgeColor
@@ -626,7 +623,7 @@ export default function CatalogPage() {
                           }}
                         />
 
-                        {modelThumbnailUrl || symbolThumbnailUrl ? (
+                        {modelThumbnailUrl ? (
                           <>
                             {modelThumbnailUrl && (
                               <img
@@ -640,21 +637,6 @@ export default function CatalogPage() {
                                   height: '82%',
                                   objectFit: 'contain',
                                   filter: 'drop-shadow(0 7px 13px #00000065)',
-                                }}
-                              />
-                            )}
-                            {symbolThumbnailUrl && (
-                              <img
-                                src={symbolThumbnailUrl}
-                                alt={`${gift.name} — символ Telegram`}
-                                loading="lazy"
-                                style={{
-                                  position: 'absolute',
-                                  zIndex: 2,
-                                  width: '43%',
-                                  height: '43%',
-                                  objectFit: 'contain',
-                                  filter: 'drop-shadow(0 3px 7px #00000075)',
                                 }}
                               />
                             )}
