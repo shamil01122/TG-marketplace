@@ -23,6 +23,12 @@ export async function POST() {
     }
 
     const gifts = await getTelegramNftGifts(session.telegramUserId)
+
+    console.log('RUM NFT thumbnail diagnostics:', {
+      total: gifts.length,
+      modelThumbnails: gifts.filter((gift) => gift.modelThumbnailFileId).length,
+      symbolThumbnails: gifts.filter((gift) => gift.symbolThumbnailFileId).length,
+    })
     const currentGiftIds = new Set(
       gifts.map((gift) => gift.telegramGiftId),
     )
