@@ -12,8 +12,12 @@ import { getTelegramNftGifts } from '@/lib/telegram-gifts'
 export const dynamic = 'force-dynamic'
 
 export async function POST() {
+  console.log('RUM NFT SYNC: POST received')
+
   try {
     const session = await getRumSession()
+
+    console.log('RUM NFT SYNC: session found:', Boolean(session))
 
     if (!session) {
       return NextResponse.json(
@@ -22,13 +26,17 @@ export async function POST() {
       )
     }
 
+    console.log('RUM NFT SYNC: requesting Telegram gifts')
+
     const gifts = await getTelegramNftGifts(session.telegramUserId)
 
-    console.log('RUM NFT thumbnail diagnostics:', {
+    console.log('RUM NFT SYNC: Telegram gifts received:', gifts.length)
+    console.log('RUM NFT SYNC: thumbnail diagnostics:', {
       total: gifts.length,
       modelThumbnails: gifts.filter((gift) => gift.modelThumbnailFileId).length,
       symbolThumbnails: gifts.filter((gift) => gift.symbolThumbnailFileId).length,
     })
+
     const currentGiftIds = new Set(
       gifts.map((gift) => gift.telegramGiftId),
     )
@@ -144,6 +152,8 @@ export async function POST() {
       }
     })
 
+    console.log('RUM NFT SYNC: database transaction completed')
+
     return NextResponse.json(
       {
         success: true,
@@ -156,7 +166,7 @@ export async function POST() {
       },
     )
   } catch (error) {
-    console.error('RUM NFT sync error:', error)
+    console.error('RUM NFT SYNC: failed:', error)
 
     return NextResponse.json(
       { error: 'Не удалось синхронизировать NFT с базой данных' },
