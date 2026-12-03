@@ -4,6 +4,7 @@
 import RumBottomNav from '@/components/rum/bottom-nav'
 import Link from 'next/link'
 import TelegramAuth from '@/components/telegram-auth'
+import TelegramGiftAnimation from '@/components/rum/telegram-gift-animation'
 import { useEffect, useState } from 'react'
 
 type Listing = {
@@ -15,6 +16,7 @@ type Listing = {
     collection: string
     number: number | null
     model: string
+    modelStickerFileId: string | null
     modelRarity: string | null
     modelRarityPerMille: number | null
     symbol: string
@@ -417,7 +419,14 @@ export default function HomePage() {
                       }}
                     />
 
-                    {modelUrl && !brokenImages.includes(listing.id) ? (
+                    {gift.modelStickerFileId ? (
+                      <div className="relative z-10 h-full w-full">
+                        <TelegramGiftAnimation
+                          fileId={gift.modelStickerFileId}
+                          label={gift.name}
+                        />
+                      </div>
+                    ) : modelUrl && !brokenImages.includes(listing.id) ? (
                       <img
                         src={modelUrl}
                         alt={gift.name}

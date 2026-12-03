@@ -2,6 +2,7 @@
 'use client'
 
 import RumBottomNav from '@/components/rum/bottom-nav'
+import TelegramGiftAnimation from '@/components/rum/telegram-gift-animation'
 import { useParams, useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { useRumCart } from '@/lib/rum/cart'
@@ -17,6 +18,7 @@ type Listing = {
     collection: string
     number: number | null
     model: string
+    modelStickerFileId: string | null
     modelRarity: string | null
     modelRarityPerMille: number | null
     backdrop: string
@@ -396,7 +398,14 @@ export default function RumGiftPage() {
                   />
                 )}
 
-                {listing.gift.imageUrl ? (
+                {listing.gift.modelStickerFileId ? (
+                  <div className="relative z-10 h-full w-full">
+                    <TelegramGiftAnimation
+                      fileId={listing.gift.modelStickerFileId}
+                      label={listing.gift.name}
+                    />
+                  </div>
+                ) : listing.gift.imageUrl ? (
                   <img
                     src={listing.gift.imageUrl}
                     alt={listing.gift.name}
