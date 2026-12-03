@@ -3,6 +3,7 @@
 
 import Link from 'next/link'
 import RumBottomNav from '@/components/rum/bottom-nav'
+import TelegramGiftAnimation from '@/components/rum/telegram-gift-animation'
 import { useEffect, useMemo, useState } from 'react'
 import { useRumCart } from '@/lib/rum/cart'
 import { useRumFavorites } from '@/lib/rum/favorites'
@@ -523,11 +524,11 @@ export default function CatalogPage() {
                   gift.modelRarityPerMille,
                 )
 
-                // These thumbnails are fetched directly from Telegram through
-                // the authenticated file proxy. The original imageUrl remains
-                // a compatibility fallback for older synced gifts.
-                const modelThumbnailUrl = gift.modelThumbnailFileId
-                  ? `/api/rum/telegram-file?file_id=${encodeURIComponent(gift.modelThumbnailFileId)}`
+                // Load the original animated Telegram model (TGS) through
+                // the authenticated API proxy. Keep the WebP fallback for
+                // older gifts that do not have an original sticker file.
+                const modelStickerUrl = gift.modelStickerFileId
+                  ? `/api/rum/telegram-file?file_id=${encodeURIComponent(gift.modelStickerFileId)}`
                   : ''
 
                 const giftBackground =
@@ -623,24 +624,35 @@ export default function CatalogPage() {
                           }}
                         />
 
-                        {modelThumbnailUrl ? (
-                          <>
-                            {modelThumbnailUrl && (
-                              <img
-                                src={modelThumbnailUrl}
-                                alt={`${gift.name} — модель Telegram`}
-                                loading="lazy"
-                                style={{
-                                  position: 'absolute',
-                                  zIndex: 1,
-                                  width: '82%',
-                                  height: '82%',
-                                  objectFit: 'contain',
-                                  filter: 'drop-shadow(0 7px 13px #00000065)',
-                                }}
-                              />
-                            )}
-                          </>
+                        {modelStickerUrl && gift.modelStickerFileId ? (
+                          <div
+                            style={{
+                              position: 'absolute',
+                              zIndex: 1,
+                              width: '82%',
+                              height: '82%',
+                              filter: 'drop-shadow(0 7px 13px #00000065)',
+                            }}
+                          >
+                            <TelegramGiftAnimation
+                              fileId={gift.modelStickerFileId}
+                              label={`${gift.name} — оригинальная модель Telegram`}
+                            />
+                          </div>
+                        ) : gift.modelThumbnailFileId ? (
+                          <img
+                            src={`/api/rum/telegram-file?file_id=${encodeURIComponent(gift.modelThumbnailFileId)}`}
+                            alt={`${gift.name} — модель Telegram`}
+                            loading="lazy"
+                            style={{
+                              position: 'absolute',
+                              zIndex: 1,
+                              width: '82%',
+                              height: '82%',
+                              objectFit: 'contain',
+                              filter: 'drop-shadow(0 7px 13px #00000065)',
+                            }}
+                          />
                         ) : gift.imageUrl ? (
                           <img
                             src={gift.imageUrl}

@@ -1,16 +1,15 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { Bot } from 'grammy'
+import { gunzipSync } from 'node:zlib'
 import { getRumSession } from '@/lib/rum/session'
 
 export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
 
 export async function GET(request: NextRequest) {
   try {
     const session = await getRumSession()
-
-    console.log('RUM IMAGE: request received')
-    console.log('RUM IMAGE: session found:', Boolean(session))
 
     if (!session) {
       return NextResponse.json(
@@ -42,29 +41,42 @@ export async function GET(request: NextRequest) {
     }
 
     const url = `https://api.telegram.org/file/bot${token}/${file.file_path}`
-    const imageResponse = await fetch(url)
+    const telegramResponse = await fetch(url)
 
-    console.log('RUM IMAGE: Telegram file response:', imageResponse.status)
-    console.log('RUM IMAGE: content type:', imageResponse.headers.get('content-type'))
-
-    if (!imageResponse.ok) {
+    if (!telegramResponse.ok) {
       throw new Error('Не удалось загрузить файл из Telegram')
     }
 
-    const contentType =
-      imageResponse.headers.get('content-type') || 'application/octet-stream'
-
-    const fileBuffer = await imageResponse.arrayBuffer()
-    const fileBytes = new Uint8Array(fileBuffer)
-
-    console.log(
-      'RUM IMAGE: file signature:',
-      Array.from(fileBytes.slice(0, 12)),
+    const fileBuffer = Buffer.from(
+      await telegramResponse.arrayBuffer(),
     )
+
+    console.log('RUM NFT FILE:', {
+      filePath: file.file_path,
+      fileSize: fileBuffer.length,
+    })
+
+    if (file.file_path.endsWith('.tgs')) {
+      const animationJson = gunzipSync(fileBuffer)
+
+      console.log(
+        'RUM NFT TGS: decompressed JSON bytes:',
+        animationJson.length,
+      )
+
+      return new Response(animationJson, {
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          'Cache-Control': 'private, max-age=3600',
+        },
+      })
+    }
 
     return new Response(fileBuffer, {
       headers: {
-        'Content-Type': contentType,
+        'Content-Type': file.file_path.endsWith('.webp')
+          ? 'image/webp'
+          : 'application/octet-stream',
         'Cache-Control': 'private, max-age=3600',
       },
     })
@@ -72,7 +84,7 @@ export async function GET(request: NextRequest) {
     console.error('RUM Telegram file error:', error)
 
     return NextResponse.json(
-      { error: 'Не удалось получить изображение подарка' },
+      { error: 'Не удалось получить файл подарка' },
       { status: 502 },
     )
   }
