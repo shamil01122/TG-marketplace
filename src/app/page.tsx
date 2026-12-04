@@ -354,16 +354,6 @@ export default function HomePage() {
             {listings.slice(0, 8).map((listing) => {
               const gift = listing.gift
 
-              const centerColor = getSafeColor(
-                gift.backdropCenterColor,
-                '#29271F',
-              )
-
-              const edgeColor = getSafeColor(
-                gift.backdropEdgeColor,
-                '#0D0D0B',
-              )
-
               const symbolColor = getSafeColor(
                 gift.backdropSymbolColor,
                 '#FFFFFF',
@@ -378,10 +368,6 @@ export default function HomePage() {
                 getTelegramFileUrl(gift.modelThumbnailFileId) ||
                 gift.imageUrl
 
-              const symbolUrl = getTelegramFileUrl(
-                gift.symbolThumbnailFileId,
-              )
-
               const sellerName =
                 listing.seller.displayName ||
                 (listing.seller.username
@@ -392,26 +378,11 @@ export default function HomePage() {
                 <Link
                   href={`/rum/gift/${listing.id}`}
                   key={listing.id}
-                  className="gift-card group min-w-0 overflow-hidden rounded-xl border border-[#302D24] bg-[#13130F] no-underline"
+                  className="gift-card group min-w-0 overflow-hidden rounded-xl border border-white/10 bg-black no-underline"
                 >
                   <div
-                    className="relative flex aspect-square items-center justify-center overflow-hidden p-3"
-                    style={{
-                      backgroundImage: `linear-gradient(145deg, ${centerColor}, ${edgeColor})`,
-                    }}
+                    className="relative flex aspect-square items-center justify-center overflow-hidden bg-black p-3"
                   >
-                    {symbolUrl && (
-                      <div
-                        aria-hidden="true"
-                        className="gift-pattern pointer-events-none absolute inset-0 opacity-[0.22]"
-                        style={{
-                          backgroundImage: `url("${symbolUrl}")`,
-                        }}
-                      />
-                    )}
-
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-white/[0.08]" />
-
                     <div
                       className="pointer-events-none absolute inset-3 rounded-xl border"
                       style={{
@@ -420,7 +391,7 @@ export default function HomePage() {
                     />
 
                     {gift.modelStickerFileId ? (
-                      <div className="relative z-10 h-full w-full">
+                      <div className="relative z-10 h-[82%] w-[82%]">
                         <TelegramGiftAnimation
                           fileId={gift.modelStickerFileId}
                           label={gift.name}
@@ -438,10 +409,10 @@ export default function HomePage() {
                               : [...prev, listing.id],
                           )
                         }
-                        className="gift-image relative z-10 h-full w-full object-contain drop-shadow-2xl"
+                        className="gift-image relative z-10 h-[82%] w-[82%] object-contain drop-shadow-2xl"
                       />
                     ) : (
-                      <span className="relative z-10 text-6xl">🎁</span>
+                      <span className="relative z-10 text-5xl">🎁</span>
                     )}
 
                     <span className="absolute left-2 top-2 z-20 rounded-md border border-white/20 bg-black/45 px-2 py-1 text-[7px] font-black tracking-wider text-white/90">

@@ -602,27 +602,15 @@ export default function CatalogPage() {
                       <div
                         style={{
                           height: 174,
-                          background: giftBackground,
+                          background: '#000000',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           position: 'relative',
                           padding: 9,
                           overflow: 'hidden',
-                          boxShadow: centerColor
-                            ? `inset 0 0 28px ${centerColor}25`
-                            : 'inset 0 0 25px #FFFFFF08',
                         }}
                       >
-                        <div
-                          style={{
-                            position: 'absolute',
-                            inset: 0,
-                            background:
-                              'linear-gradient(180deg, #FFFFFF0A 0%, transparent 48%, #00000030 100%)',
-                            pointerEvents: 'none',
-                          }}
-                        />
 
                         {modelStickerUrl && gift.modelStickerFileId ? (
                           <div

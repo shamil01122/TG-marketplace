@@ -4,11 +4,11 @@
 :root {
   color-scheme: dark;
 
-  --bg: #080807;
-  --surface: #151511;
-  --surface-raised: #1c1a14;
-  --border: #302d24;
-  --border-strong: #51452c;
+  --bg: #000000;
+  --surface: #080808;
+  --surface-raised: #101010;
+  --border: #242424;
+  --border-strong: #383838;
 
   --text: #f2eee4;
   --text-2: #c0b69f;

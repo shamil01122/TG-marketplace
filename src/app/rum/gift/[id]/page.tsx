@@ -300,7 +300,7 @@ export default function RumGiftPage() {
 
   return (
     <main
-      className="min-h-screen w-full overflow-x-clip bg-[#080807] pb-36 pt-3 text-[#F2F0E9]"
+      className="min-h-screen w-full overflow-x-clip bg-black pb-28 pt-2 text-[#F2F0E9]"
       style={{ paddingLeft: 16, paddingRight: 16, boxSizing: 'border-box' }}
     >
       <style jsx>{`
@@ -376,30 +376,13 @@ export default function RumGiftPage() {
         ) : (
           <>
             <div
-              className="mb-4 w-full min-w-0 overflow-hidden rounded-2xl border border-[#393222] shadow-2xl"
-              style={{ background: '#11110E' }}
+              className="mb-3 w-full min-w-0 overflow-hidden rounded-2xl border border-[#242424] bg-black shadow-xl"
             >
               <div
-                className="relative flex aspect-square max-h-[360px] min-h-[210px] w-full items-center justify-center overflow-hidden"
-                style={{ background: giftBackground }}
+                className="relative flex aspect-square max-h-[290px] min-h-[190px] w-full items-center justify-center overflow-hidden bg-black"
               >
-                <div
-                  className="pointer-events-none absolute h-3/4 w-3/4 rounded-full blur-[65px]"
-                  style={{
-                    background: textColor || '#FFFFFF',
-                    opacity: 0.1,
-                  }}
-                />
-
-                {textColor && (
-                  <div
-                    className="pointer-events-none absolute inset-0"
-                    style={{ border: `1px solid ${textColor}33` }}
-                  />
-                )}
-
                 {listing.gift.modelStickerFileId ? (
-                  <div className="relative z-10 h-full w-full">
+                  <div className="relative z-10 h-[82%] w-[82%]">
                     <TelegramGiftAnimation
                       fileId={listing.gift.modelStickerFileId}
                       label={listing.gift.name}
@@ -409,7 +392,7 @@ export default function RumGiftPage() {
                   <img
                     src={listing.gift.imageUrl}
                     alt={listing.gift.name}
-                    className="relative z-10 block h-full w-full object-contain drop-shadow-2xl"
+                    className="relative z-10 block h-[82%] w-[82%] object-contain drop-shadow-xl"
                   />
                 ) : (
                   <span className="relative z-10 text-8xl">🎁</span>
@@ -612,7 +595,7 @@ export default function RumGiftPage() {
 
       {!loading && listing && (
         <div
-          className="fixed bottom-[60px] z-40 border-t border-[#393222] bg-[#0D0D0B]/[0.97] px-3 pb-2 pt-2 shadow-[0_-12px_35px_#00000066] backdrop-blur-xl"
+          className="fixed bottom-[60px] z-40 border-t border-[#252525] bg-black px-2 pb-1 pt-1 shadow-[0_-8px_24px_#00000088] backdrop-blur-xl"
           style={{
             left: 0,
             right: 0,
@@ -623,12 +606,12 @@ export default function RumGiftPage() {
             boxSizing: 'border-box',
           }}
         >
-          <div className="mx-auto flex w-full max-w-[560px] min-w-0 items-center gap-3">
+          <div className="mx-auto flex w-full max-w-[560px] min-w-0 items-center gap-2">
             <div className="min-w-0 flex-1">
               <p className="text-[8px] font-bold tracking-[0.15em] text-[#898579]">
                 ЦЕНА
               </p>
-              <p className="mt-1 truncate text-lg font-black text-[#E7C875]">
+              <p className="mt-0.5 truncate text-base font-black text-[#E7C875]">
                 {formatPrice(listing.priceTon)}{' '}
                 <span className="text-xs text-[#D8B45A]">TON</span>
               </p>
@@ -636,7 +619,7 @@ export default function RumGiftPage() {
 
             <button
               onClick={handleAddToCart}
-              className="shrink-0 rounded-lg border border-[#4A412C] bg-[#191710] px-3 py-3 text-[9px] font-black tracking-wider text-[#D8C58F] transition hover:border-[#D8B45A]"
+              className="shrink-0 rounded-lg border border-[#444] bg-[#111] px-2 py-2 text-[8px] font-black tracking-wide text-white transition hover:border-white"
             >
               В КОРЗИНУ
             </button>
@@ -645,7 +628,7 @@ export default function RumGiftPage() {
               <button
                 onClick={handleReserve}
                 disabled={reserving || cancelling}
-                className="gold-button min-w-0 flex-1 rounded-lg bg-[#D8B45A] px-3 py-3 text-[9px] font-black tracking-wider text-[#17140D] disabled:opacity-60"
+                className="gold-button min-w-0 flex-1 rounded-lg bg-white px-2 py-2 text-[8px] font-black tracking-wide text-black disabled:opacity-60"
               >
                 {reserving ? 'ОФОРМЛЯЕМ…' : 'КУПИТЬ'}
               </button>

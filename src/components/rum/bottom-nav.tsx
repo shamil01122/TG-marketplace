@@ -29,8 +29,8 @@ export default function RumBottomNav() {
         width: '100%',
         maxWidth: 560,
         padding: '9px 8px max(12px, env(safe-area-inset-bottom))',
-        background: 'rgba(12, 12, 12, 0.96)',
-        borderTop: '1px solid #29251c',
+        background: '#000000',
+        borderTop: '1px solid #252525',
         backdropFilter: 'blur(18px)',
         WebkitBackdropFilter: 'blur(18px)',
       }}
@@ -54,7 +54,10 @@ export default function RumBottomNav() {
               justifyContent: 'center',
               gap: 4,
               minHeight: 43,
-              color: active ? '#D8B45A' : '#77736b',
+              color: active ? '#000000' : '#FFFFFF',
+              background: active ? '#FFFFFF' : 'transparent',
+              borderRadius: 12,
+              padding: '5px 2px',
               textDecoration: 'none',
               fontWeight: active ? 800 : 600,
               transition: 'color 160ms ease',
@@ -86,7 +89,7 @@ export default function RumBottomNav() {
                 height: 2,
                 marginTop: 1,
                 borderRadius: 5,
-                background: active ? '#D8B45A' : 'transparent',
+                background: active ? '#000000' : 'transparent',
               }}
             />
           </Link>
