@@ -156,12 +156,12 @@ export default function FavoritesPage() {
           <Link
             href="/catalog"
             style={{
-              color: '#d8b45a',
+              color: '#FFFFFF',
               textDecoration: 'none',
               fontSize: 11,
               fontWeight: 800,
-              background: '#211d13',
-              border: '1px solid #51452c',
+              background: '#111111',
+              border: '1px solid #383838',
               borderRadius: 30,
               padding: '10px 15px',
             }}
@@ -201,7 +201,7 @@ export default function FavoritesPage() {
             }}
           >
             Избранное{' '}
-            <span style={{ color: '#d8b45a' }}>♥</span>
+            <span style={{ color: '#FFFFFF' }}>♥</span>
           </h1>
 
           <p
@@ -248,7 +248,7 @@ export default function FavoritesPage() {
                 padding: '11px 18px',
                 border: '1px solid #806a3d',
                 borderRadius: 12,
-                background: '#d8b45a',
+                background: '#FFFFFF',
                 color: '#17130a',
                 fontWeight: 800,
                 cursor: 'pointer',
@@ -273,10 +273,10 @@ export default function FavoritesPage() {
                 placeItems: 'center',
                 margin: '0 auto 18px',
                 borderRadius: 23,
-                background: '#211d13',
-                border: '1px solid #51452c',
+                background: '#111111',
+                border: '1px solid #383838',
                 fontSize: 37,
-                color: '#d8b45a',
+                color: '#FFFFFF',
               }}
             >
               ♡
@@ -310,7 +310,7 @@ export default function FavoritesPage() {
               href="/catalog"
               style={{
                 display: 'inline-block',
-                background: '#d8b45a',
+                background: '#FFFFFF',
                 color: '#17130a',
                 borderRadius: 13,
                 padding: '14px 23px',
@@ -432,7 +432,7 @@ export default function FavoritesPage() {
                           borderRadius: '50%',
                           background: '#17140e',
                           border: '1px solid #65532e',
-                          color: '#d8b45a',
+                          color: '#FFFFFF',
                           fontSize: 14,
                         }}
                       >
@@ -496,7 +496,7 @@ export default function FavoritesPage() {
                       <strong
                         style={{
                           fontSize: 12,
-                          color: '#d8b45a',
+                          color: '#FFFFFF',
                           whiteSpace: 'nowrap',
                         }}
                       >

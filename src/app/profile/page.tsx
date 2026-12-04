@@ -231,9 +231,9 @@ export default function ProfilePage() {
           style={panelStyle}
           className="relative overflow-hidden p-6 text-center"
         >
-          <div className="pointer-events-none absolute -top-24 left-1/2 h-52 w-52 -translate-x-1/2 rounded-full bg-[#d8b45a] opacity-[0.09] blur-[65px]" />
+          <div className="pointer-events-none absolute -top-24 left-1/2 h-52 w-52 -translate-x-1/2 rounded-full bg-white opacity-[0.04] blur-[65px]" />
 
-          <div className="relative mx-auto mb-5 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-[#8a713d] bg-[#242116] text-4xl shadow-[0_10px_40px_#00000088]">
+          <div className="relative mx-auto mb-5 flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border border-[#383838] bg-[#111111] text-4xl shadow-[0_10px_40px_#00000088]">
             {profile?.avatarUrl ? (
               <img
                 src={profile.avatarUrl}
@@ -246,7 +246,7 @@ export default function ProfilePage() {
           </div>
 
           <div className="relative">
-            <div className="mb-2 text-[10px] font-extrabold tracking-[2.5px] text-[#a18b58]">
+            <div className="mb-2 text-[10px] font-extrabold tracking-[2.5px] text-[#BBBBBB]">
               RUM MEMBER
             </div>
 
@@ -260,8 +260,8 @@ export default function ProfilePage() {
                 : 'Telegram-профиль'}
             </p>
 
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#51452c] bg-[#211d13] px-3 py-2 text-[10px] font-bold tracking-wide text-[#d8b45a]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#d8b45a]" />
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#383838] bg-[#111111] px-3 py-2 text-[10px] font-bold tracking-wide text-white">
+              <span className="h-1.5 w-1.5 rounded-full bg-white" />
               УЧАСТНИК RUM
             </div>
           </div>
@@ -278,7 +278,7 @@ export default function ProfilePage() {
               style={panelStyle}
               className="min-w-0 px-2 py-4 text-center"
             >
-              <div className="text-lg text-[#d8b45a]">{stat.icon}</div>
+              <div className="text-lg text-white">{stat.icon}</div>
               <div className="mt-2 text-2xl font-black text-[#f2eee4]">
                 {loading ? '—' : stat.value}
               </div>
@@ -298,7 +298,7 @@ export default function ProfilePage() {
         <section style={panelStyle} className="mt-4 overflow-hidden p-5">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[10px] font-extrabold tracking-[2px] text-[#a18b58]">
+              <div className="text-[10px] font-extrabold tracking-[2px] text-[#BBBBBB]">
                 TON WALLET
               </div>
 
@@ -311,7 +311,7 @@ export default function ProfilePage() {
               </p>
             </div>
 
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#51452c] bg-[#211d13] text-2xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#383838] bg-[#111111] text-2xl">
               💎
             </div>
           </div>
@@ -329,7 +329,7 @@ export default function ProfilePage() {
 
             <Link
               href="/sell"
-              className="text-[11px] font-bold text-[#d8b45a] no-underline"
+              className="text-[11px] font-bold text-white no-underline"
             >
               Все подарки →
             </Link>
@@ -350,7 +350,7 @@ export default function ProfilePage() {
               </p>
               <Link
                 href="/sell"
-                className="mt-4 inline-block rounded-xl bg-[#d8b45a] px-5 py-3 text-xs font-black text-[#17130b] no-underline"
+                className="mt-4 inline-block rounded-xl bg-white px-5 py-3 text-xs font-black text-[#17130b] no-underline"
               >
                 Мои подарки
               </Link>
@@ -396,7 +396,7 @@ export default function ProfilePage() {
 
             <Link
               href="/rum/deals"
-              className="text-[11px] font-bold text-[#d8b45a] no-underline"
+              className="text-[11px] font-bold text-white no-underline"
             >
               Все сделки →
             </Link>
@@ -483,7 +483,7 @@ export default function ProfilePage() {
                 href={item.href}
                 className="menu-card flex items-center gap-3 rounded-2xl border border-[#302d24] bg-[#151511] p-3.5 no-underline"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#423923] bg-[#211e15] text-xl text-[#d8b45a]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#423923] bg-[#211e15] text-xl text-white">
                   {item.icon}
                 </div>
 
@@ -497,7 +497,7 @@ export default function ProfilePage() {
                   </div>
                 </div>
 
-                <span className="pr-1 text-2xl font-light text-[#a18b58]">
+                <span className="pr-1 text-2xl font-light text-[#BBBBBB]">
                   ›
                 </span>
               </Link>
@@ -506,7 +506,7 @@ export default function ProfilePage() {
         </section>
 
         <div className="mt-9 text-center">
-          <div className="text-[11px] font-black tracking-[6px] text-[#a18b58]">
+          <div className="text-[11px] font-black tracking-[6px] text-[#BBBBBB]">
             RUM
           </div>
 

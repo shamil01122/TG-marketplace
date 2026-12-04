@@ -161,7 +161,7 @@ export default function SellPage() {
 
         @media (hover: hover) {
           .gift-card:hover {
-            border-color: #756039 !important;
+            border-color: #383838 !important;
           }
 
           .gold-button:hover:not(:disabled) {
@@ -187,12 +187,12 @@ export default function SellPage() {
           </Link>
         </header>
 
-        <section className="relative mb-5 overflow-hidden rounded-[24px] border border-[#51452c] bg-[radial-gradient(ellipse_at_100%_0%,#514329_0%,transparent_55%),linear-gradient(145deg,#242015,#11110e)] p-5">
+        <section className="relative mb-5 overflow-hidden rounded-[24px] border border-[#383838] bg-[radial-gradient(ellipse_at_100%_0%,#514329_0%,transparent_55%),linear-gradient(145deg,#242015,#11110e)] p-5">
           <div className="pointer-events-none absolute right-3 top-3 text-[76px] opacity-[0.12]">
             💎
           </div>
 
-          <div className="relative mb-4 inline-flex rounded-full border border-[#756039] bg-[#302819] px-3 py-1.5 text-[9px] font-black tracking-[2px] text-[#d8b45a]">
+          <div className="relative mb-4 inline-flex rounded-full border border-[#383838] bg-[#111111] px-3 py-1.5 text-[9px] font-black tracking-[2px] text-[#FFFFFF]">
             RUM MARKETPLACE
           </div>
 
@@ -205,8 +205,8 @@ export default function SellPage() {
           </p>
 
           <div className="relative mt-5 flex gap-2">
-            <div className="rounded-xl border border-[#51452c] bg-[#211d13] px-4 py-3">
-              <div className="text-2xl font-black text-[#d8b45a]">
+            <div className="rounded-xl border border-[#383838] bg-[#111111] px-4 py-3">
+              <div className="text-2xl font-black text-[#FFFFFF]">
                 {gifts.length}
               </div>
               <div className="mt-1 text-[9px] font-bold tracking-wider text-[#a99a77]">
@@ -214,7 +214,7 @@ export default function SellPage() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-[#51452c] bg-[#211d13] px-4 py-3">
+            <div className="rounded-xl border border-[#383838] bg-[#111111] px-4 py-3">
               <div className="text-sm font-black tracking-wider text-[#e4d9bd]">
                 TELEGRAM
               </div>
@@ -237,7 +237,7 @@ export default function SellPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-[#51452c] bg-[#211d13] px-3 py-2 text-xs font-black text-[#d8b45a]">
+            <div className="rounded-xl border border-[#383838] bg-[#111111] px-3 py-2 text-xs font-black text-[#FFFFFF]">
               {gifts.length} NFT
             </div>
           </div>
@@ -246,7 +246,7 @@ export default function SellPage() {
             type="button"
             onClick={checkTelegramGifts}
             disabled={checkingTelegram}
-            className="mb-4 w-full rounded-xl border border-[#65532e] bg-[#211d13] px-4 py-3.5 text-xs font-extrabold text-[#d8b45a] disabled:cursor-wait disabled:opacity-50"
+            className="mb-4 w-full rounded-xl border border-[#383838] bg-[#111111] px-4 py-3.5 text-xs font-extrabold text-[#FFFFFF] disabled:cursor-wait disabled:opacity-50"
           >
             {checkingTelegram
               ? '⏳ Проверяем Telegram...'
@@ -261,7 +261,7 @@ export default function SellPage() {
 
           {loading && (
             <div className="py-12 text-center">
-              <div className="mb-3 text-3xl text-[#d8b45a]">◌</div>
+              <div className="mb-3 text-3xl text-[#FFFFFF]">◌</div>
               <div className="text-sm font-semibold text-[#c0b69f]">
                 Загружаем твои NFT...
               </div>
@@ -297,7 +297,7 @@ export default function SellPage() {
                     }}
                     className="gift-card min-w-0 overflow-hidden rounded-2xl border p-2 text-left"
                     style={{
-                      borderColor: isSelected ? '#d8b45a' : '#393326',
+                      borderColor: isSelected ? '#FFFFFF' : '#393326',
                       background: isSelected
                         ? 'linear-gradient(145deg,#292316,#1b1912)'
                         : '#171610',
@@ -322,7 +322,7 @@ export default function SellPage() {
                       )}
 
                       {isSelected && (
-                        <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-[#d8b45a] text-xs font-black text-[#17130a]">
+                        <span className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-[#FFFFFF] text-xs font-black text-[#000000]">
                           ✓
                         </span>
                       )}
@@ -341,7 +341,7 @@ export default function SellPage() {
                         {gift.model || 'Уникальная модель'}
                       </span>
 
-                      <span className="shrink-0 text-[9px] font-black text-[#d8b45a]">
+                      <span className="shrink-0 text-[9px] font-black text-[#FFFFFF]">
                         {isSelected ? '✓ ВЫБРАН' : 'ВЫБРАТЬ'}
                       </span>
                     </div>
@@ -352,10 +352,10 @@ export default function SellPage() {
           )}
 
           {selectedGiftData && (
-            <div className="mt-5 rounded-2xl border border-[#65532e] bg-[linear-gradient(145deg,#211d13,#171610)] p-4">
+            <div className="mt-5 rounded-2xl border border-[#383838] bg-[linear-gradient(145deg,#111111,#171610)] p-4">
               <div className="mb-4 flex items-center gap-2">
-                <span className="text-lg text-[#d8b45a]">✦</span>
-                <span className="text-[10px] font-black tracking-[2px] text-[#d8b45a]">
+                <span className="text-lg text-[#FFFFFF]">✦</span>
+                <span className="text-[10px] font-black tracking-[2px] text-[#FFFFFF]">
                   НОВОЕ ОБЪЯВЛЕНИЕ
                 </span>
               </div>
@@ -375,7 +375,7 @@ export default function SellPage() {
                 Укажи стоимость NFT
               </label>
 
-              <div className="flex items-center gap-3 rounded-xl border border-[#51452c] bg-[#0d0d0b] px-3">
+              <div className="flex items-center gap-3 rounded-xl border border-[#383838] bg-[#0d0d0b] px-3">
                 <input
                   id="listing-price"
                   type="number"
@@ -387,7 +387,7 @@ export default function SellPage() {
                   className="w-full min-w-0 bg-transparent py-4 text-lg font-bold text-[#f2eee4] outline-none placeholder:text-[#716c60]"
                 />
 
-                <strong className="text-sm font-black text-[#d8b45a]">
+                <strong className="text-sm font-black text-[#FFFFFF]">
                   TON
                 </strong>
               </div>
@@ -396,7 +396,7 @@ export default function SellPage() {
                 type="button"
                 disabled={submitting}
                 onClick={createListing}
-                className="gold-button mt-3 w-full rounded-xl bg-[#d8b45a] px-4 py-4 text-sm font-black text-[#17130a] disabled:cursor-wait disabled:opacity-50"
+                className="gold-button mt-3 w-full rounded-xl bg-[#FFFFFF] px-4 py-4 text-sm font-black text-[#000000] disabled:cursor-wait disabled:opacity-50"
               >
                 {submitting
                   ? 'Создаём объявление...'
@@ -412,7 +412,7 @@ export default function SellPage() {
           )}
 
           {message && (
-            <div className="mt-4 rounded-xl border border-[#65532e] bg-[#211d13] p-3 text-xs text-[#d8c28e]">
+            <div className="mt-4 rounded-xl border border-[#383838] bg-[#111111] p-3 text-xs text-[#d8c28e]">
               ✓ {message}
             </div>
           )}
@@ -442,7 +442,7 @@ export default function SellPage() {
                 index !== 2 ? 'border-b border-[#302d24]' : ''
               }`}
             >
-              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#51452c] bg-[#211d13] text-[11px] font-black text-[#d8b45a]">
+              <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#383838] bg-[#111111] text-[11px] font-black text-[#FFFFFF]">
                 {number}
               </div>
 
@@ -463,7 +463,7 @@ export default function SellPage() {
 
         <Link
           href="/catalog"
-          className="mt-4 block rounded-xl border border-[#51452c] bg-[#211d13] p-4 text-center text-sm font-extrabold text-[#d8b45a] no-underline"
+          className="mt-4 block rounded-xl border border-[#383838] bg-[#111111] p-4 text-center text-sm font-extrabold text-[#FFFFFF] no-underline"
         >
           Перейти в каталог →
         </Link>

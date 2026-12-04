@@ -612,7 +612,7 @@ export default function CatalogPage() {
                         }}
                       >
 
-                        {modelStickerUrl && gift.modelStickerFileId ? (
+                        {gift.modelStickerFileId ? (
                           <div
                             style={{
                               position: 'absolute',
