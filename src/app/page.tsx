@@ -197,21 +197,21 @@ export default function HomePage() {
 
       <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#29261E] bg-[#080807]/95 px-4 py-3 backdrop-blur-xl">
         <Link href="/" className="flex items-center gap-2 no-underline">
-          <span className="text-[27px] font-black leading-none tracking-[-0.09em] text-[#F4E9CC]">
-            RUM<span className="text-[#D8B45A]">.</span>
+          <span className="text-[27px] font-black leading-none tracking-[-0.09em] text-[#FFFFFF]">
+            RUM<span className="text-[#FFFFFF]">.</span>
           </span>
 
-          <span className="rounded border border-[#665329]/70 bg-[#211C10] px-1.5 py-1 text-[7px] font-black tracking-widest text-[#D8B45A]">
+          <span className="rounded border border-[#444444]/70 bg-[#111111] px-1.5 py-1 text-[7px] font-black tracking-widest text-[#FFFFFF]">
             MARKET
           </span>
         </Link>
 
         <Link
           href="/profile"
-          className="market-link flex items-center gap-3 rounded-xl border border-[#393323] bg-[#14130F] px-3 py-2 no-underline"
+          className="market-link flex items-center gap-3 rounded-xl border border-[#393323] bg-[#111111] px-3 py-2 no-underline"
         >
           <span className="text-[9px] text-[#918B7D]">Баланс</span>
-          <span className="text-xs font-black text-[#E7C875]">— TON</span>
+          <span className="text-xs font-black text-[#FFFFFF]">— TON</span>
           <span className="text-[#777267]">›</span>
         </Link>
       </header>
@@ -219,41 +219,41 @@ export default function HomePage() {
       <section className="px-3 pt-4">
         <Link
           href="/catalog"
-          className="market-link flex items-center gap-3 rounded-xl border border-[#39352A] bg-[#151511] px-4 py-4 no-underline"
+          className="market-link flex items-center gap-3 rounded-xl border border-[#303030] bg-[#080808] px-4 py-4 no-underline"
         >
-          <span className="text-xl text-[#D8B45A]">⌕</span>
+          <span className="text-xl text-[#FFFFFF]">⌕</span>
           <span className="flex-1 text-xs text-[#918B7D]">
             Поиск подарков и коллекций
           </span>
-          <span className="text-lg text-[#D8B45A]">→</span>
+          <span className="text-lg text-[#FFFFFF]">→</span>
         </Link>
       </section>
 
       <section className="flex gap-2 overflow-x-auto px-3 pb-1 pt-3">
         <Link
           href="/catalog"
-          className="shrink-0 rounded-lg border border-[#D8B45A] bg-[#D8B45A] px-4 py-3 text-[10px] font-black text-[#17140D] no-underline"
+          className="shrink-0 rounded-lg border border-[#FFFFFF] bg-[#FFFFFF] px-4 py-3 text-[10px] font-black text-[#17140D] no-underline"
         >
           ◈ Все подарки
         </Link>
 
         <Link
           href="/catalog"
-          className="market-link shrink-0 rounded-lg border border-[#302D24] bg-[#151511] px-4 py-3 text-[10px] font-bold text-[#C0B69F] no-underline"
+          className="market-link shrink-0 rounded-lg border border-[#302D24] bg-[#080808] px-4 py-3 text-[10px] font-bold text-[#C0B69F] no-underline"
         >
           Коллекции
         </Link>
 
         <Link
           href="/favorites"
-          className="market-link shrink-0 rounded-lg border border-[#302D24] bg-[#151511] px-4 py-3 text-[10px] font-bold text-[#C0B69F] no-underline"
+          className="market-link shrink-0 rounded-lg border border-[#302D24] bg-[#080808] px-4 py-3 text-[10px] font-bold text-[#C0B69F] no-underline"
         >
           ♡ Избранное
         </Link>
 
         <Link
           href="/sell"
-          className="market-link shrink-0 rounded-lg border border-[#302D24] bg-[#151511] px-4 py-3 text-[10px] font-bold text-[#C0B69F] no-underline"
+          className="market-link shrink-0 rounded-lg border border-[#302D24] bg-[#080808] px-4 py-3 text-[10px] font-bold text-[#C0B69F] no-underline"
         >
           + Продать
         </Link>
@@ -262,13 +262,13 @@ export default function HomePage() {
       <section className="px-3 pt-7">
         <div className="mb-4 flex items-end justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-[8px] font-black tracking-[0.22em] text-[#B99A50]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#D8B45A]" />
+            <div className="mb-2 flex items-center gap-2 text-[8px] font-black tracking-[0.22em] text-[#FFFFFF]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFFFFF]" />
               RUM MARKETPLACE
             </div>
 
             <h1 className="text-[29px] font-black leading-none tracking-[-0.075em]">
-              Подарки<span className="text-[#D8B45A]">.</span>
+              Подарки<span className="text-[#FFFFFF]">.</span>
             </h1>
 
             <p className="mt-2 text-[10px] text-[#858176]">
@@ -278,7 +278,7 @@ export default function HomePage() {
 
           <Link
             href="/catalog"
-            className="pb-1 text-[10px] font-bold text-[#D8B45A] no-underline"
+            className="pb-1 text-[10px] font-bold text-[#FFFFFF] no-underline"
           >
             Весь каталог →
           </Link>
@@ -290,7 +290,7 @@ export default function HomePage() {
               ДОСТУПНЫЕ ПРЕДЛОЖЕНИЯ
             </span>
 
-            <span className="text-[10px] font-black tabular-nums text-[#D8B45A]">
+            <span className="text-[10px] font-black tabular-nums text-[#FFFFFF]">
               {listings.length}
             </span>
           </div>
@@ -301,7 +301,7 @@ export default function HomePage() {
             {[1, 2, 3, 4].map((item) => (
               <div
                 key={item}
-                className="animate-pulse overflow-hidden rounded-xl border border-[#302D24] bg-[#151511]"
+                className="animate-pulse overflow-hidden rounded-xl border border-[#302D24] bg-[#080808]"
               >
                 <div className="aspect-square bg-white/[0.05]" />
                 <div className="space-y-3 p-3">
@@ -315,13 +315,13 @@ export default function HomePage() {
         )}
 
         {!loading && error && (
-          <div className="rounded-xl border border-[#393222] bg-[#151511] p-7 text-center">
+          <div className="rounded-xl border border-[#303030] bg-[#080808] p-7 text-center">
             <div className="mb-3 text-3xl">⚠️</div>
             <p className="text-xs text-[#D0C9B8]">{error}</p>
 
             <button
               onClick={loadListings}
-              className="mt-5 rounded-lg bg-[#D8B45A] px-5 py-3 text-[10px] font-black text-[#17140D]"
+              className="mt-5 rounded-lg bg-[#FFFFFF] px-5 py-3 text-[10px] font-black text-[#17140D]"
             >
               ПОВТОРИТЬ ЗАГРУЗКУ
             </button>
@@ -329,7 +329,7 @@ export default function HomePage() {
         )}
 
         {!loading && !error && listings.length === 0 && (
-          <div className="rounded-xl border border-[#302D24] bg-[#151511] p-8 text-center">
+          <div className="rounded-xl border border-[#302D24] bg-[#080808] p-8 text-center">
             <div className="mb-4 text-5xl">🎁</div>
 
             <p className="text-sm font-bold">
@@ -342,7 +342,7 @@ export default function HomePage() {
 
             <Link
               href="/sell"
-              className="mt-6 inline-block rounded-lg bg-[#D8B45A] px-5 py-3.5 text-[10px] font-black text-[#17140D] no-underline"
+              className="mt-6 inline-block rounded-lg bg-[#FFFFFF] px-5 py-3.5 text-[10px] font-black text-[#17140D] no-underline"
             >
               ВЫСТАВИТЬ ПОДАРОК ↗
             </Link>
@@ -391,7 +391,7 @@ export default function HomePage() {
                     />
 
                     {gift.modelStickerFileId ? (
-                      <div className="relative z-10 h-[82%] w-[82%]">
+                      <div className="absolute inset-4 z-10">
                         <TelegramGiftAnimation
                           fileId={gift.modelStickerFileId}
                           label={gift.name}
@@ -409,7 +409,7 @@ export default function HomePage() {
                               : [...prev, listing.id],
                           )
                         }
-                        className="gift-image relative z-10 h-[82%] w-[82%] object-contain drop-shadow-2xl"
+                        className="gift-image absolute inset-4 z-10 h-auto w-auto object-contain drop-shadow-2xl"
                       />
                     ) : (
                       <span className="relative z-10 text-5xl">🎁</span>
@@ -459,11 +459,11 @@ export default function HomePage() {
                       </p>
 
                       <div className="flex items-baseline justify-between gap-1">
-                        <span className="truncate text-[14px] font-black tracking-[-0.04em] text-[#E7C875]">
+                        <span className="truncate text-[14px] font-black tracking-[-0.04em] text-[#FFFFFF]">
                           {formatPrice(listing.priceTon)}
                         </span>
 
-                        <span className="shrink-0 text-[9px] font-black text-[#D8B45A]">
+                        <span className="shrink-0 text-[9px] font-black text-[#FFFFFF]">
                           TON
                         </span>
                       </div>
@@ -474,7 +474,7 @@ export default function HomePage() {
                         {sellerName}
                       </span>
 
-                      <span className="shrink-0 text-[10px] text-[#D8B45A]">
+                      <span className="shrink-0 text-[10px] text-[#FFFFFF]">
                         ↗
                       </span>
                     </div>
@@ -488,7 +488,7 @@ export default function HomePage() {
         {!loading && !error && listings.length > 0 && (
           <Link
             href="/catalog"
-            className="market-link mt-5 flex items-center justify-center gap-3 rounded-xl border border-[#554526] bg-[#19160F] px-4 py-4 text-[10px] font-black tracking-[0.15em] text-[#D8B45A] no-underline"
+            className="market-link mt-5 flex items-center justify-center gap-3 rounded-xl border border-[#444444] bg-[#111111] px-4 py-4 text-[10px] font-black tracking-[0.15em] text-[#FFFFFF] no-underline"
           >
             ОТКРЫТЬ ВЕСЬ КАТАЛОГ
             <span className="text-base">→</span>

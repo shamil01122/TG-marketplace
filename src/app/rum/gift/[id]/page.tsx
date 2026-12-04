@@ -44,7 +44,7 @@ type ReservationDeal = {
   expiresAt: string
 }
 
-const GOLD = '#D8B45A'
+const GOLD = '#FFFFFF'
 
 const panelStyle = {
   background: 'linear-gradient(145deg, #171611, #10100D)',
@@ -300,7 +300,7 @@ export default function RumGiftPage() {
 
   return (
     <main
-      className="min-h-screen w-full overflow-x-clip bg-black pb-28 pt-2 text-[#F2F0E9]"
+      className="min-h-screen w-full overflow-x-clip bg-black pb-36 pt-2 text-[#F2F0E9]"
       style={{ paddingLeft: 16, paddingRight: 16, boxSizing: 'border-box' }}
     >
       <style jsx>{`
@@ -318,7 +318,7 @@ export default function RumGiftPage() {
         }
         @media (hover: hover) {
           .gold-button:hover {
-            background: #E7C875 !important;
+            background: #FFFFFF !important;
           }
           .favorite-button:hover {
             transform: scale(1.06);
@@ -330,21 +330,21 @@ export default function RumGiftPage() {
         <header className="mb-4 flex min-w-0 items-center justify-between gap-2">
           <button
             onClick={() => router.back()}
-            className="shrink-0 rounded-xl border border-[#39352A] bg-[#14130F] px-4 py-3 text-xs font-bold text-[#D8D1C1] transition hover:border-[#D8B45A]/50"
+            className="shrink-0 rounded-xl border border-[#303030] bg-[#111111] px-4 py-3 text-xs font-bold text-[#FFFFFF] transition hover:border-[#FFFFFF]/50"
           >
             ← Назад
           </button>
 
           <a
             href="/"
-            className="shrink-0 text-[27px] font-black tracking-[-0.08em] text-[#F4E9CC] no-underline"
+            className="shrink-0 text-[27px] font-black tracking-[-0.08em] text-[#FFFFFF] no-underline"
           >
             RUM<span style={{ color: GOLD }}>.</span>
           </a>
 
           <button
             onClick={() => router.push('/rum-cart')}
-            className="shrink-0 rounded-xl border border-[#39352A] bg-[#14130F] px-3 py-3 text-xs font-bold text-[#D8D1C1] transition hover:border-[#D8B45A]/50"
+            className="shrink-0 rounded-xl border border-[#303030] bg-[#111111] px-3 py-3 text-xs font-bold text-[#FFFFFF] transition hover:border-[#FFFFFF]/50"
           >
             🛒 Корзина
           </button>
@@ -368,7 +368,7 @@ export default function RumGiftPage() {
             </p>
             <button
               onClick={() => router.push('/catalog')}
-              className="gold-button mt-7 rounded-xl bg-[#D8B45A] px-6 py-4 text-xs font-black tracking-wider text-[#17140D]"
+              className="gold-button mt-7 rounded-xl bg-[#FFFFFF] px-6 py-4 text-xs font-black tracking-wider text-[#17140D]"
             >
               ВЕРНУТЬСЯ В КАТАЛОГ
             </button>
@@ -382,7 +382,7 @@ export default function RumGiftPage() {
                 className="relative flex aspect-square max-h-[290px] min-h-[190px] w-full items-center justify-center overflow-hidden bg-black"
               >
                 {listing.gift.modelStickerFileId ? (
-                  <div className="relative z-10 h-[82%] w-[82%]">
+                  <div className="absolute inset-4 z-10">
                     <TelegramGiftAnimation
                       fileId={listing.gift.modelStickerFileId}
                       label={listing.gift.name}
@@ -392,7 +392,7 @@ export default function RumGiftPage() {
                   <img
                     src={listing.gift.imageUrl}
                     alt={listing.gift.name}
-                    className="relative z-10 block h-[82%] w-[82%] object-contain drop-shadow-xl"
+                    className="absolute inset-4 z-10 block h-auto w-auto object-contain drop-shadow-xl"
                   />
                 ) : (
                   <span className="relative z-10 text-8xl">🎁</span>
@@ -411,7 +411,7 @@ export default function RumGiftPage() {
 
               <div className="flex min-w-0 items-center justify-between gap-3 border-t border-[#302D24] px-4 py-2">
                 <div className="min-w-0">
-                  <p className="text-[9px] font-black tracking-[0.17em] text-[#D8B45A]">
+                  <p className="text-[9px] font-black tracking-[0.17em] text-[#FFFFFF]">
                     DIGITAL COLLECTIBLE
                   </p>
                   <p className="mt-1 text-[10px] text-[#858176]">
@@ -420,7 +420,7 @@ export default function RumGiftPage() {
                 </div>
 
                 <button
-                  className="favorite-button flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#403A2B] bg-[#1A1914] text-2xl"
+                  className="favorite-button flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#444444] bg-[#1A1914] text-2xl"
                   onClick={() => toggleFavorite(listing.id)}
                   style={{ color: isFavorite ? GOLD : '#AAA69B' }}
                   aria-label={
@@ -435,7 +435,7 @@ export default function RumGiftPage() {
             </div>
 
             <section className="mb-4 min-w-0">
-              <div className="mb-2 inline-flex max-w-full items-center rounded-lg border border-[#5A4824] bg-[#211C10] px-3 py-2 text-[9px] font-black tracking-[0.13em] text-[#D8B45A]">
+              <div className="mb-2 inline-flex max-w-full items-center rounded-lg border border-[#444444] bg-[#111111] px-3 py-2 text-[9px] font-black tracking-[0.13em] text-[#FFFFFF]">
                 <span className="truncate">
                   {listing.gift.collection || 'TELEGRAM COLLECTION'}
                 </span>
@@ -461,17 +461,17 @@ export default function RumGiftPage() {
               style={panelStyle}
               className="relative mb-3 min-w-0 overflow-hidden p-4"
             >
-              <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#D8B45A]/[0.07] blur-3xl" />
+              <div className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#FFFFFF]/[0.07] blur-3xl" />
 
               <p className="relative text-[9px] font-black tracking-[0.2em] text-[#898579]">
                 ЦЕНА ПРОДАВЦА
               </p>
 
               <div className="relative mt-1 flex items-baseline gap-2">
-                <span className="text-[29px] font-black tracking-[-0.06em] text-[#E7C875]">
+                <span className="text-[29px] font-black tracking-[-0.06em] text-[#FFFFFF]">
                   {formatPrice(listing.priceTon)}
                 </span>
-                <span className="text-lg font-bold text-[#D8B45A]">TON</span>
+                <span className="text-lg font-bold text-[#FFFFFF]">TON</span>
               </div>
 
               <p className="relative mt-1 text-[10px] text-[#777267]">
@@ -481,7 +481,7 @@ export default function RumGiftPage() {
 
             <section style={panelStyle} className="mb-3 min-w-0 px-4 pb-1">
               <div className="border-b border-[#302D24] py-3">
-                <h2 className="text-[10px] font-black tracking-[0.18em] text-[#D8B45A]">
+                <h2 className="text-[10px] font-black tracking-[0.18em] text-[#FFFFFF]">
                   ХАРАКТЕРИСТИКИ NFT
                 </h2>
               </div>
@@ -513,7 +513,7 @@ export default function RumGiftPage() {
 
             <section style={panelStyle} className="mb-3 min-w-0 px-4 pb-1">
               <div className="border-b border-[#302D24] py-3">
-                <h2 className="text-[10px] font-black tracking-[0.18em] text-[#D8B45A]">
+                <h2 className="text-[10px] font-black tracking-[0.18em] text-[#FFFFFF]">
                   ПРОДАВЕЦ
                 </h2>
               </div>
@@ -528,10 +528,10 @@ export default function RumGiftPage() {
               )}
             </section>
 
-            <section className="mb-4 min-w-0 rounded-2xl border border-[#5A4824]/70 bg-[#17140D] p-3">
+            <section className="mb-4 min-w-0 rounded-2xl border border-[#444444]/70 bg-[#17140D] p-3">
               <div className="mb-2 flex items-center gap-2">
-                <span className="text-[#D8B45A]">ⓘ</span>
-                <h2 className="text-[10px] font-black tracking-[0.14em] text-[#D8C58F]">
+                <span className="text-[#FFFFFF]">ⓘ</span>
+                <h2 className="text-[10px] font-black tracking-[0.14em] text-[#FFFFFF]">
                   ИНФОРМАЦИЯ О ПОКУПКЕ
                 </h2>
               </div>
@@ -555,9 +555,9 @@ export default function RumGiftPage() {
             {reservationDeal && (
               <section
                 style={panelStyle}
-                className="mb-4 border-[#6B5629] p-4 text-center"
+                className="mb-4 border-[#444444] p-4 text-center"
               >
-                <div className="mb-2 text-3xl text-[#D8B45A]">✓</div>
+                <div className="mb-2 text-3xl text-[#FFFFFF]">✓</div>
 
                 <h2 className="text-lg font-black">
                   Подарок зарезервирован
@@ -565,7 +565,7 @@ export default function RumGiftPage() {
 
                 {remainingSeconds !== null && remainingSeconds > 0 ? (
                   <>
-                    <div className="my-3 text-[32px] font-black tabular-nums tracking-widest text-[#E7C875]">
+                    <div className="my-3 text-[32px] font-black tabular-nums tracking-widest text-[#FFFFFF]">
                       {formatRemainingTime(remainingSeconds)}
                     </div>
                     <p className="text-[11px] leading-6 text-[#999589]">
@@ -574,7 +574,7 @@ export default function RumGiftPage() {
                     </p>
                   </>
                 ) : (
-                  <p className="mt-3 text-xs leading-6 text-[#E7C875]">
+                  <p className="mt-3 text-xs leading-6 text-[#FFFFFF]">
                     Время резерва истекло. Вы можете отменить его или обновить
                     страницу, чтобы проверить доступность объявления.
                   </p>
@@ -595,10 +595,11 @@ export default function RumGiftPage() {
 
       {!loading && listing && (
         <div
-          className="fixed bottom-[60px] z-40 border-t border-[#252525] bg-black px-2 pb-1 pt-1 shadow-[0_-8px_24px_#00000088] backdrop-blur-xl"
+          className="fixed  z-40 border-t border-[#252525] bg-black px-2 pb-1 pt-1 shadow-[0_-8px_24px_#00000088] backdrop-blur-xl"
           style={{
             left: 0,
             right: 0,
+            bottom: 'calc(72px + env(safe-area-inset-bottom))',
             width: '100%',
             maxWidth: 560,
             marginLeft: 'auto',
@@ -611,9 +612,9 @@ export default function RumGiftPage() {
               <p className="text-[8px] font-bold tracking-[0.15em] text-[#898579]">
                 ЦЕНА
               </p>
-              <p className="mt-0.5 truncate text-base font-black text-[#E7C875]">
+              <p className="mt-0.5 truncate text-base font-black text-[#FFFFFF]">
                 {formatPrice(listing.priceTon)}{' '}
-                <span className="text-xs text-[#D8B45A]">TON</span>
+                <span className="text-xs text-[#FFFFFF]">TON</span>
               </p>
             </div>
 
@@ -635,7 +636,7 @@ export default function RumGiftPage() {
             )}
 
             {reservationDeal && (
-              <div className="shrink-0 rounded-lg border border-[#6B5629] bg-[#211C10] px-3 py-3 text-center text-[9px] font-black text-[#E7C875]">
+              <div className="shrink-0 rounded-lg border border-[#444444] bg-[#111111] px-3 py-3 text-center text-[9px] font-black text-[#FFFFFF]">
                 РЕЗЕРВ АКТИВЕН
               </div>
             )}

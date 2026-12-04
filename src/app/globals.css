@@ -14,8 +14,8 @@
   --text-2: #c0b69f;
   --text-3: #918b7d;
 
-  --accent: #d8b45a;
-  --accent-dark: #a18b58;
+  --accent: #ffffff;
+  --accent-dark: #cccccc;
 
   --radius: 14px;
 }
@@ -61,7 +61,7 @@ a {
 }
 
 ::selection {
-  background: rgba(216, 180, 90, 0.28);
+  background: rgba(255, 255, 255, 0.20);
   color: #fff8e8;
 }
 

@@ -40,7 +40,7 @@ type Listing = {
   }
 }
 
-const gold = '#D8B45A'
+const gold = '#FFFFFF'
 const muted = '#85827A'
 
 const panelStyle = {
@@ -257,7 +257,7 @@ export default function CatalogPage() {
           <a
             href="/"
             style={{
-              color: '#F4E9CC',
+              color: '#FFFFFF',
               textDecoration: 'none',
               fontSize: 24,
               fontWeight: 950,
@@ -414,7 +414,7 @@ export default function CatalogPage() {
             marginBottom: 12,
             borderRadius: 10,
             border: `1px solid ${showFavoritesOnly ? gold : '#302D24'}`,
-            background: showFavoritesOnly ? '#D8B45A18' : '#12120F',
+            background: showFavoritesOnly ? '#FFFFFF18' : '#12120F',
             color: showFavoritesOnly ? gold : '#AAA69B',
             fontSize: 11,
             fontWeight: 850,
@@ -740,9 +740,9 @@ export default function CatalogPage() {
                               padding: '5px 7px',
                               marginBottom: 9,
                               borderRadius: 5,
-                              background: '#D8B45A12',
-                              border: '1px solid #D8B45A35',
-                              color: '#DCC27D',
+                              background: '#FFFFFF12',
+                              border: '1px solid #FFFFFF35',
+                              color: '#FFFFFF',
                               fontSize: 7,
                               fontWeight: 850,
                               maxWidth: '100%',
